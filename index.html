@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Philitta &amp; Richu | Wedding Invitation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@400;500&family=Poiret+One&display=swap" rel="stylesheet">
+  <meta name="description" content="Philitta Philip &amp; Richu Alex invite you to their holy matrimony on Monday, 1 February 2027 in Thrissur.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Philitta &amp; Richu | Wedding Invitation">
+  <meta property="og:description" content="Monday, 1 February 2027, Thrissur. Tap the seal to open your invitation.">
+  <meta property="og:url" content="https://philitta-richu-wedding.vercel.app/">
+  <meta property="og:image" content="https://philitta-richu-wedding.vercel.app/assets/og-image.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="opening" id="opening">
+  <div class="screen">
+    <div class="stage" id="stage">
+      <video id="film" class="film" src="assets/butterfly.mp4" poster="assets/poster.jpg" muted playsinline preload="auto"></video>
+
+      <div class="words" aria-live="polite">
+        <span>You're</span>
+        <strong>Cordially</strong>
+        <span>Invited</span>
+      </div>
+
+      <div class="envelope" aria-hidden="true">
+        <div class="flap left"></div>
+        <div class="flap right"></div>
+        <div class="flap bottom"></div>
+        <div class="flap top"></div>
+      </div>
+
+      <header class="title">
+        <h1 data-text="monogram"></h1>
+        <p>Wedding Invitation</p>
+      </header>
+
+      <button class="seal" id="seal" aria-label="Tap the seal to open">
+        <img src="assets/seal.webp" alt="">
+      </button>
+      <p class="hint">Tap the seal to open</p>
+
+    </div>
+  </div>
+  </div>
+
+  <main class="invite" id="invite" inert>
+    <section class="hero">
+      <div class="hero-body">
+        <p class="eyebrow reveal">Holy Matrimony</p>
+        <blockquote class="verse reveal">“<span data-text="verse.text"></span>”<cite>— <span data-text="verse.ref"></span></cite></blockquote>
+        <p class="lead reveal" data-text="invitation"></p>
+        <h2 class="name reveal" data-text="bride.full"></h2>
+        <p class="parents reveal" data-text="bride.parents"></p>
+        <p class="amp reveal">&amp;</p>
+        <h2 class="name reveal" data-text="groom.full"></h2>
+        <p class="parents reveal" data-text="groom.parents"></p>
+      </div>
+    </section>
+
+    <section class="date">
+      <p class="eyebrow reveal">The Date</p>
+      <h2 class="reveal">Save the Date</h2>
+      <p class="lead reveal">Scratch the cards to reveal our wedding date.</p>
+      <div class="cards reveal">
+        <div class="card"><small>Month</small><strong data-text="date.month"></strong><canvas tabindex="0" role="button" aria-label="Reveal the month"></canvas></div>
+        <div class="card"><small>Day</small><strong data-text="date.day"></strong><canvas tabindex="0" role="button" aria-label="Reveal the day"></canvas></div>
+        <div class="card"><small>Year</small><strong data-text="date.year"></strong><canvas tabindex="0" role="button" aria-label="Reveal the year"></canvas></div>
+      </div>
+      <p class="lead reveal" data-text="date.line"></p>
+      <div class="countdown reveal">
+        <div><strong id="d">00</strong><small>Days</small></div>
+        <div><strong id="h">00</strong><small>Hours</small></div>
+        <div><strong id="m">00</strong><small>Minutes</small></div>
+        <div><strong id="s">00</strong><small>Seconds</small></div>
+      </div>
+    </section>
+
+    <section id="story">
+      <p class="eyebrow reveal">Our Story</p>
+      <h2 class="reveal">Our Little Story</h2>
+      <p class="lead reveal" data-text="story.text"></p>
+      <div class="photos" id="photos"></div>
+    </section>
+
+    <section class="events">
+      <p class="eyebrow reveal">The Celebrations</p>
+      <h2 class="reveal">Sacred Celebrations</h2>
+      <div id="events"></div>
+    </section>
+
+    <section class="contact">
+      <h2 class="reveal">For More Details</h2>
+      <p class="lead reveal"><span data-text="contact.name"></span><br><span data-text="contact.phone"></span></p>
+      <div class="buttons reveal"><a class="btn solid" id="call">Call</a><a class="btn" id="whatsapp" target="_blank" rel="noopener">WhatsApp</a></div>
+    </section>
+
+    <section class="closing">
+      <div id="closing"></div>
+      <h2 class="name reveal" data-text="names"></h2>
+      <p class="eyebrow reveal">With Love</p>
+      <p class="lead reveal" id="family"></p>
+      <p class="eyebrow reveal" data-text="date.closing"></p>
+    </section>
+  </main>
+
+  <button class="music" id="music" hidden aria-pressed="true">♪ Music on</button>
+
+  <script src="config.js"></script>
+  <script src="music.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
