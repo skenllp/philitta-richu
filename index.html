@@ -3,19 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Philitta &amp; Richu | Wedding Invitation</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@400;500&family=Poiret+One&display=swap" rel="stylesheet">
-  <meta name="description" content="Philitta Philip &amp; Richu Alex invite you to their holy matrimony on Monday, 1 February 2027 in Thrissur.">
+  <title>Richu &amp; Philitta | Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&family=Pinyon+Script&family=Montserrat:wght@300;400;500&family=Poiret+One&display=swap" rel="stylesheet">
+  <meta name="description" content="Richu Alex &amp; Philitta Philip invite you to their holy matrimony on Monday, 1 February 2027 in Thrissur.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Philitta &amp; Richu | Wedding Invitation">
+  <meta property="og:title" content="Richu &amp; Philitta | Wedding Invitation">
   <meta property="og:description" content="Monday, 1 February 2027, Thrissur. Tap the seal to open your invitation.">
   <meta property="og:url" content="https://philitta-richu.vercel.app/">
-  <meta property="og:image" content="https://philitta-richu.vercel.app/assets/og-image.jpg">
+  <meta property="og:image" content="https://philitta-richu.vercel.app/assets/og-garden-2.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Philitta &amp; Richu wedding invitation, 1 February 2027">
+  <meta property="og:image:alt" content="Richu &amp; Philitta wedding invitation, 1 February 2027">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://philitta-richu.vercel.app/assets/og-garden-2.jpg">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -33,21 +36,9 @@
         <span>Invited</span>
       </div>
 
-      <div class="envelope" aria-hidden="true">
-        <div class="flap left"></div>
-        <div class="flap right"></div>
-        <div class="flap bottom"></div>
-        <div class="flap top"></div>
-      </div>
+      <video id="envelope" class="film envelope" src="assets/envelope-open.mp4" poster="assets/envelope-poster.webp" muted playsinline preload="auto" aria-hidden="true"></video>
 
-      <header class="title">
-        <h1 data-text="monogram"></h1>
-        <p>Wedding Invitation</p>
-      </header>
-
-      <button class="seal" id="seal" aria-label="Tap the seal to open">
-        <img src="assets/seal.webp" alt="">
-      </button>
+      <button class="seal" id="seal" aria-label="Tap the seal to open"></button>
       <p class="hint">Tap the seal to open</p>
 
     </div>
@@ -55,63 +46,156 @@
   </div>
 
   <main class="invite" id="invite" inert>
-    <section class="hero">
+
+    <!-- 01 · HERO: dreamy daytime garden -->
+    <section class="hero" id="hero" data-anim>
+      <div class="hero-sky" aria-hidden="true"></div>
+      <div class="petals" data-petals="12" aria-hidden="true"></div>
       <div class="hero-body">
-        <p class="eyebrow reveal">Holy Matrimony</p>
-        <blockquote class="verse reveal">“<span data-text="verse.text"></span>”<cite>— <span data-text="verse.ref"></span></cite></blockquote>
+        <blockquote class="verse reveal"><span class="verse-text">“<span data-text="verse.text"></span>”</span><cite data-text="verse.ref"></cite></blockquote>
         <p class="lead reveal" data-text="invitation"></p>
-        <h2 class="name reveal" data-text="bride.full"></h2>
-        <p class="parents reveal" data-text="bride.parents"></p>
-        <p class="amp reveal">&amp;</p>
-        <h2 class="name reveal" data-text="groom.full"></h2>
-        <p class="parents reveal" data-text="groom.parents"></p>
+        <h2 class="name script-reveal" data-text="groom.full"></h2>
+        <p class="parents reveal" data-lines="groom.parents"></p>
+        <p class="parents address reveal" data-lines="groom.address"></p>
+        <p class="amp reveal" aria-hidden="true"><span>&amp;</span></p>
+        <h2 class="name script-reveal" data-text="bride.full"></h2>
+        <p class="parents reveal" data-lines="bride.parents"></p>
+        <p class="parents address reveal" data-lines="bride.address"></p>
       </div>
     </section>
 
-    <section class="date">
-      <p class="eyebrow reveal">The Date</p>
-      <h2 class="reveal">Save the Date</h2>
-      <p class="lead reveal">Scratch the cards to reveal our wedding date.</p>
-      <div class="cards reveal">
-        <div class="card"><small>Month</small><strong data-text="date.month"></strong><canvas tabindex="0" role="button" aria-label="Reveal the month"></canvas></div>
-        <div class="card"><small>Day</small><strong data-text="date.day"></strong><canvas tabindex="0" role="button" aria-label="Reveal the day"></canvas></div>
-        <div class="card"><small>Year</small><strong data-text="date.year"></strong><canvas tabindex="0" role="button" aria-label="Reveal the year"></canvas></div>
+    <button class="scroll-down" id="scroll-down" type="button" aria-label="Scroll down to the invitation">
+      <span>Scroll</span>
+      <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
+    </button>
+
+    <!-- 02 · SAVE THE DATE: powder blue, flower bed rising from the bottom -->
+    <section class="save" id="save" data-anim>
+      <div class="sparkles" data-sparkles="9" aria-hidden="true"></div>
+      <h2 class="heading reveal">Save the Date</h2>
+      <svg class="flourish reveal" viewBox="0 0 220 24" aria-hidden="true"><use href="#flourish"/></svg>
+
+      <div class="date-feature reveal">
+        <div class="date-row">
+          <span class="month" data-text="date.month"></span>
+          <span class="day-wrap">
+            <span class="day" data-text="date.day"></span>
+            <canvas class="foil" tabindex="0" role="button" aria-label="Scratch to reveal the wedding day"></canvas>
+          </span>
+          <span class="year" data-text="date.year"></span>
+        </div>
       </div>
-      <p class="lead reveal" data-text="date.line"></p>
-      <div class="countdown reveal">
+      <p class="scratch-hint reveal">Scratch the gold to reveal our wedding day</p>
+      <p class="weekday reveal" data-text="date.weekday"></p>
+      <p class="date-line reveal" data-text="date.place"></p>
+
+      <div class="countdown reveal" role="timer" aria-label="Countdown to the wedding">
         <div><strong id="d">00</strong><small>Days</small></div>
+        <i aria-hidden="true"></i>
         <div><strong id="h">00</strong><small>Hours</small></div>
-        <div><strong id="m">00</strong><small>Minutes</small></div>
-        <div><strong id="s">00</strong><small>Seconds</small></div>
+        <i aria-hidden="true"></i>
+        <div><strong id="m">00</strong><small>Mins.</small></div>
+        <i aria-hidden="true"></i>
+        <div><strong id="s">00</strong><small>Sec.</small></div>
       </div>
+
+      <div class="flowerbed" data-parallax="0.04" aria-hidden="true"><div class="bed"></div></div>
     </section>
 
-    <section id="story">
-      <p class="eyebrow reveal">Our Story</p>
-      <h2 class="reveal">Our Little Story</h2>
-      <p class="lead reveal" data-text="story.text"></p>
+    <!-- 03 · OUR LITTLE STORY -->
+    <section class="story" id="story" data-anim>
+      <div class="story-wisteria" data-parallax="-0.1" aria-hidden="true"><img src="assets/garden/wisteria-cluster.webp" alt="" loading="lazy" decoding="async"></div>
+      <div class="petals" data-petals="7" aria-hidden="true"></div>
+      <h2 class="heading reveal">Our Little Story</h2>
+      <div class="story-text" id="story-text"></div>
       <div class="photos" id="photos"></div>
     </section>
 
-    <section class="events">
-      <p class="eyebrow reveal">The Celebrations</p>
-      <h2 class="reveal">Sacred Celebrations</h2>
-      <div id="events"></div>
+    <!-- 04 · SACRED CELEBRATIONS: daytime ceremony -->
+    <section class="celebrations" id="celebrations" data-anim>
+      <div class="day-sky" aria-hidden="true"></div>
+      <article class="event event-day" id="ev-matrimony">
+        <svg class="icon church draw" viewBox="0 0 120 120" aria-hidden="true">
+          <path pathLength="1" d="M60 4v17M54 10h12"/>
+          <path pathLength="1" d="M49 41L60 21L71 41"/>
+          <path pathLength="1" d="M51 41v24M69 41v24"/>
+          <path pathLength="1" d="M56 55v-5a4 4 0 0 1 8 0v5z"/>
+          <path pathLength="1" d="M20 80L51 59M69 59L100 80"/>
+          <path pathLength="1" d="M27 76v37M93 76v37"/>
+          <path pathLength="1" d="M14 113h92"/>
+          <path pathLength="1" d="M51 113V96a9 9 0 0 1 18 0v17"/>
+          <path pathLength="1" d="M60 70m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0M60 64v12M54 70h12"/>
+          <path pathLength="1" d="M35 101V91a4 4 0 0 1 8 0v10zM77 101V91a4 4 0 0 1 8 0v10z"/>
+        </svg>
+      </article>
+
+      <div class="corner corner-left" data-parallax="0.05" aria-hidden="true"><div></div></div>
+      <div class="corner corner-right" data-parallax="0.08" aria-hidden="true"><div></div></div>
     </section>
 
-    <section class="contact">
-      <h2 class="reveal">For More Details</h2>
-      <p class="lead reveal"><span data-text="contact.name"></span><br><span data-text="contact.phone"></span></p>
-      <div class="buttons reveal"><a class="btn solid" id="call">Call</a><a class="btn" id="whatsapp" target="_blank" rel="noopener">WhatsApp</a></div>
-    </section>
+    <!-- 04b–06 · EVENING: one continuous scene from reception to footer -->
+    <div class="evening" id="evening" data-anim>
+      <div class="eve-scene" aria-hidden="true">
+        <div class="eve-top"></div>
+        <div class="eve-bottom"></div>
+        <div class="eve-shade"></div>
+        <div class="eve-top lights" id="twinkles"></div>
+        <div class="eve-bottom lights">
+          <span class="lantern-glow" style="--x:13.6%;--y:56.8%;--s:1"></span>
+          <span class="lantern-glow" style="--x:90.1%;--y:51.2%;--s:.55"></span>
+        </div>
+        <div class="fireflies" data-fireflies="26"></div>
+      </div>
 
-    <section class="closing">
-      <div id="closing"></div>
-      <h2 class="name reveal" data-text="names"></h2>
-      <p class="eyebrow reveal">With Love</p>
-      <p class="lead reveal" id="family"></p>
-      <p class="eyebrow reveal" data-text="date.closing"></p>
-    </section>
+      <section class="event event-night" id="ev-reception">
+        <svg class="icon lantern draw" viewBox="0 0 120 120" aria-hidden="true">
+          <path pathLength="1" d="M60 6a6 6 0 1 1 0 12a6 6 0 1 1 0-12"/>
+          <path pathLength="1" d="M46 30h28l-4-12H50z"/>
+          <path pathLength="1" d="M42 30h36v6H42z"/>
+          <path pathLength="1" d="M44 36v58M76 36v58M53 36v58M67 36v58"/>
+          <path pathLength="1" d="M40 94h40v8H40zM46 102l-2 10h32l-2-10"/>
+          <path pathLength="1" class="flame" d="M60 58c5 6 5 12 0 16c-5-4-5-10 0-16z"/>
+        </svg>
+      </section>
+
+      <section class="contact" id="contact">
+        <span class="phone-emblem" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-phone"/></svg></span>
+        <h2 class="heading reveal">For More Details Contact:</h2>
+        <div class="contacts" id="contacts"></div>
+      </section>
+
+      <section class="closing" id="closing-section">
+        <svg class="garland" viewBox="0 0 400 90" aria-hidden="true" id="garland"></svg>
+        <div id="closing"></div>
+        <p class="sign-off script-reveal" data-text="signOff"></p>
+        <h2 class="name script-reveal" data-text="names"></h2>
+        <svg class="flourish gold reveal" viewBox="0 0 220 24" aria-hidden="true"><use href="#flourish"/></svg>
+        <p class="eyebrow reveal" data-text="familyLabel"></p>
+        <p class="family reveal" id="family"></p>
+      </section>
+
+      <footer class="footer">
+        <p class="monogram reveal" data-text="monogram"></p>
+        <p class="eyebrow reveal" data-text="date.closing"></p>
+      </footer>
+    </div>
+
+    <!-- shared line art -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="flourish" viewBox="0 0 220 24">
+        <path d="M6 12H86M134 12H214" fill="none" stroke="currentColor" stroke-width=".8"/>
+        <path d="M86 12c8 0 10-7 16-7s6 7 8 7 2-7 8-7 8 7 16 7c-8 0-10 7-16 7s-6-7-8-7-2 7-8 7-8-7-16-7z" fill="none" stroke="currentColor" stroke-width=".8"/>
+        <path d="M110 8.5l3.5 3.5-3.5 3.5-3.5-3.5z" fill="currentColor"/>
+        <circle cx="3" cy="12" r="1.4" fill="currentColor"/><circle cx="217" cy="12" r="1.4" fill="currentColor"/>
+      </symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24">
+        <path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24">
+        <path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M9 9.2c0 3 2.6 5.6 5.6 5.6l1-1.3-1.8-.9-.8.8a4 4 0 0 1-2.6-2.6l.8-.8-.9-1.8z" fill="currentColor"/>
+      </symbol>
+    </svg>
   </main>
 
   <button class="music" id="music" hidden aria-pressed="true">♪ Music on</button>
